@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>OpusWrist – Watch Brokerage & Gestion de portefeuille horloger</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --black: #000000;
+      --white: #ffffff;
+      --gray-dark: #1d1d1d;
+      --gray-light: #f5f5f5;
+      --text-primary: #1d1d1d;
+      --text-secondary: #666666;
+      --border-light: #e0e0e0;
+      --transition: 0.3s ease-out;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Navigation minimale */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      z-index: 1000;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .nav-link {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity var(--transition);
+    }
+
+    .nav-link:hover {
+      opacity: 1;
+    }
+
+    /* Container principal */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 20px 80px;
+    }
+
+    /* Hero section */
+    .hero {
+      margin-bottom: 120px;
+      padding-top: 40px;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .tagline {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .intro {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      line-height: 1.8;
+      margin-bottom: 48px;
+    }
+
+    /* Section bloc principal */
+    .section {
+      margin-bottom: 100px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 56px;
+      color: var(--text-primary);
+    }
+
+    /* Grille de colonnes pour les blocs */
+    .blocks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 60px;
+    }
+
+    .blocks-grid.full {
+      grid-template-columns: 1fr;
+    }
+
+    .block {
+      padding: 0;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .block.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .block-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .block-text {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    .block-text + .block-text {
+      margin-top: 16px;
+    }
+
+    /* Blocs techniques */
+    .tech-section {
+      background-color: var(--gray-light);
+      padding: 60px 40px;
+      border-radius: 12px;
+      margin-bottom: 60px;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .tech-block h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .tech-block ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .tech-block li {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      line-height: 1.7;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .tech-block li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Section témoignages */
+    .testimonials-section {
+      margin-bottom: 100px;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 32px;
+    }
+
+    .testimonial {
+      padding: 32px;
+      background-color: var(--gray-light);
+      border-radius: 12px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .testimonial.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .testimonial p {
+      font-size: 1rem;
+      color: var(--text-primary);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .testimonial small {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* CTA */
+    .cta {
+      display: inline-block;
+      margin-top: 32px;
+      font-size: 1rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--text-primary);
+      padding-bottom: 4px;
+      transition: opacity var(--transition);
+      font-weight: 600;
+    }
+
+    .cta:hover {
+      opacity: 0.6;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 100px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      h1 {
+        font-size: 2.8rem;
+      }
+
+      .blocks-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .tech-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 100px 16px 60px;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+      }
+
+      .hero {
+        margin-bottom: 80px;
+      }
+
+      .section {
+        margin-bottom: 70px;
+      }
+
+      .tech-section {
+        padding: 40px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header minimal -->
+  <header>
+    <div class="header-content">
+      <div class="logo">OpusWrist</div>
+    </div>
+  </header>
+
+  <!-- Container principal -->
+  <div class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <h1>OPUSWRIST</h1>
+      <p class="tagline">Watch Brokerage • Gestion de portefeuille horloger • Conciergerie</p>
+      <p class="intro">
+        OpusWrist est une agence de watch brokerage spécialisée dans l'acquisition, la vente et la gestion de montres de prestige. Nous accompagnons un cercle restreint de collectionneurs, investisseurs et passionnés qui souhaitent constituer, optimiser ou monétiser leur patrimoine horloger dans un environnement sécurisé et confidentiel.
+      </p>
+    </section>
+
+    <!-- Section 1 : Services principaux (les DEUX activités principales) -->
+    <section class="section">
+      <h2 class="section-title">Nos activités principales</h2>
+      
+      <div class="blocks-grid">
+        <div class="block">
+          <h3 class="block-title">Watch Brokerage & Sourcing</h3>
+          <p class="block-text">
+            OpusWrist intervient comme watch broker professionnel : nous identifions, acquérons et commercialisons des montres communes, rares, difficiles d'accès ou d'exception. Nous vous proposons un accès à un catalogue d'opportunités soigneusement sélectionnées, vérifiées et authentifiées.
+          </p>
+          <p class="block-text">
+            Vous pouvez également nous confier la revente de pièces de votre collection. Chaque transaction est pensée de manière stratégique, avec un suivi précis de la valeur et des conditions de marché.
+          </p>
+        </div>
+
+        <div class="block">
+          <h3 class="block-title">Gestion de portefeuille horloger</h3>
+          <p class="block-text">
+            Nous transformons votre collection en patrimoine structuré. Lorsque vous nous confiez vos montres, nous réalisons une analyse complète : modèles, état, historique, potentiel de valorisation. Nous définissons une stratégie d'achats et de ventes alignée sur vos objectifs, et suivons l'évolution de la valeur dans le temps.
+          </p>
+          <p class="block-text">
+            Vous bénéficiez de rapports réguliers, d'une expertise continue et d'une gestion pensée à long terme.
+          </p>
+        </div>
+
+        <div class="block">
+          <h3 class="block-title">Stockage, transport et sécurité</h3>
+          <p class="block-text">
+            Nous prenons en charge l'intégralité de la sécurité de vos montres : stockage sécurisé dans des coffres-forts adaptés, gestion des assurances, suivi des garanties et documentation détaillée. En cas de déplacement ou de transaction, nous organisons le transport discret et traçable, sans compromis sur la sécurité ni sur la discrétion.
+          </p>
+          <p class="block-text">
+            Chaque pièce est traitée comme un objet de valeur unique, avec des protocoles rigoureux à chaque étape.
+          </p>
+        </div>
+
+        <div class="block">
+          <h3 class="block-title">Conciergerie horlogère et accès privés</h3>
+          <p class="block-text">
+            Au-delà de l'aspect purement commercial, OpusWrist agit comme une conciergerie spécialisée. Nous vous mettons en relation avec des événements privés, des lancements exclusifs, des clubs réservés aux collectionneurs et investisseurs horlogers.
+          </p>
+          <p class="block-text">
+            Nous organisons des rencontres entre membres, des visites de manufacture, des sessions de conseil personnalisé, toujours dans un environnement exclusif et confidentiel.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2 : Ce que nous faisons -->
+    <section class="tech-section">
+      <div class="tech-grid">
+        <div class="tech-block">
+          <h3>Ce que nous faisons concrètement</h3>
+          <ul>
+            <li>Watch brokerage : sourcing, acquisition et vente de montres d'exception</li>
+            <li>Gestion de patrimoine : analyse, stratégie et suivi de votre collection</li>
+            <li>Stockage sécurisé : coffres-forts, assurances, documentation complète</li>
+            <li>Transport et logistics : traçabilité totale et sécurité maximale</li>
+            <li>Accompagnement personnalisé : conseil, recherche de pièces rares, revente optimisée</li>
+          </ul>
+        </div>
+
+        <div class="tech-block">
+          <h3>Comment ça fonctionne</h3>
+          <ul>
+            <li>Vous nous contactez : achat, vente ou gestion de collection</li>
+            <li>Analyse détaillée : nous évaluons chaque pièce (authenticité, état, rareté, marché)</li>
+            <li>Stratégie ensemble : nous définissons une approche alignée sur vos objectifs</li>
+            <li>Suivi régulier : rapports, documentation et transparence totale à chaque étape</li>
+          </ul>
+        </div>
+
+        <div class="tech-block">
+          <h3>Confiance et sécurité</h3>
+          <ul>
+            <li>Expertise vérifiée : connaissance approfondie du marché horloger</li>
+            <li>Partenaires fiables : tous nos partenaires sont sélectionnés pour leur fiabilité</li>
+            <li>Protocoles rigoureux : chaque étape suit un protocole strict et documenté</li>
+            <li>Confidentialité absolue : vos informations et transactions restent strictement confidentielles</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3 : Témoignages -->
+    <section class="testimonials-section">
+      <h2 class="section-title">Ce que disent nos clients</h2>
+      
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <p>
+            "Nous avons confié notre portefeuille de montres à OpusWrist il y a quelques mois. Depuis, chaque décision d'achat ou de vente est pensée comme un investissement à long terme, et nous avons vu la valeur globale de notre collection progresser de manière cohérente."
+          </p>
+          <small>— Client OpusWrist</small>
+        </div>
+
+        <div class="testimonial">
+          <p>
+            "Le sourcing de pièces d'exception est impressionnant. En quelques semaines, OpusWrist a trouvé des modèles que je cherchais depuis des années, avec un niveau de discrétion et de professionnalisme irréprochable."
+          </p>
+          <small>— Client OpusWrist</small>
+        </div>
+
+        <div class="testimonial">
+          <p>
+            "La conciergerie horlogère est ce qui m'a le plus surpris. Des événements privés, des rencontres avec d'autres collectionneurs, des visites exclusives… tout se fait dans un cadre très confidentiel."
+          </p>
+          <small>— Client OpusWrist</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4 : Pour qui & Conclusion -->
+    <section class="section">
+      <div class="blocks-grid full">
+        <div class="block">
+          <h3 class="block-title">Pour qui est ce service ?</h3>
+          <p class="block-text">
+            OpusWrist s'adresse à ceux qui souhaitent acheter, vendre ou gérer des montres de luxe avec un interlocuteur unique, de confiance, qui valorise la discrétion, la précision et le long terme. Que vous soyez collectionneur, investisseur, passionné qui cherche une pièce d'exception, ou simplement quelqu'un qui souhaite déléguer la gestion de votre patrimoine horloger : ce service est fait pour vous.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5 : CTA final -->
+    <section class="section">
+      <div class="blocks-grid full">
+        <div class="block">
+          <h3 class="block-title">Pour aller plus loin</h3>
+          <p class="block-text">
+            Pour toute question ou pour en savoir plus sur la manière dont nous pouvons vous accompagner, n'hésitez pas à nous écrire. Nous répondons uniquement aux personnes sérieuses, avec un patrimoine horloger déjà constitué ou en cours de constitution.
+          </p>
+          <a href="mailto:contact@opuswrist.com" class="cta">Demander une consultation gratuite</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>© 2026 OpusWrist – Watch Brokerage, Gestion de portefeuille horloger & Conciergerie de luxe.</p>
+    </footer>
+  </div>
+
+  <!-- Script d'intersection observer -->
+  <script>
+    const blocks = document.querySelectorAll(".block, .testimonial");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    blocks.forEach((block) => observer.observe(block));
+  </script>
+</body>
+</html>
